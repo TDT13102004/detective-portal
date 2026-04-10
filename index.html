@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DETECTIVE PORTAL // V1.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background overlay -->
+    <div class="scanlines"></div>
+    <div class="glow-bg"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h2>POLICE<br>DATABASE</h2>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-target="search-view">
+                    <span class="icon">🔍</span> HỒ SƠ CÁ NHÂN
+                </button>
+                <button class="nav-btn" data-target="evidence-view">
+                    <span class="icon">📁</span> KHO BẰNG CHỨNG
+                </button>
+            </nav>
+            <div class="status-indicator">
+                <div class="pulse"></div> HỆ THỐNG TRỰC TUYẾN
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- View 1: Search -->
+            <section id="search-view" class="view active">
+                <header class="view-header">
+                    <h1>TRA CỨU HỒ SƠ </h1>
+                    <p>Yêu cầu nhập chính xác thông tin để truy xuất dữ liệu mật.</p>
+                </header>
+                
+                <div class="search-box glass">
+                    <div class="input-group">
+                        <label for="search-name">HỌ VÀ TÊN</label>
+                        <input type="text" id="search-name" placeholder="VD: NGUYỄN VĂN A" autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label for="search-dob">NGÀY THÁNG NĂM SINH</label>
+                        <input type="text" id="search-dob" placeholder="15/08/1990" autocomplete="off">
+                    </div>
+                    <button id="btn-search" class="btn-primary">TRUY XUẤT ❯</button>
+                    
+                    <div id="search-error" class="error-msg hidden">⚠️ Không tìm thấy hồ sơ. Thông tin không khớp.</div>
+                </div>
+
+                <!-- Result Component (Hidden by default) -->
+                <div id="search-result" class="result-box glass hidden">
+                    <!-- populated by JS -->
+                </div>
+            </section>
+
+            <!-- View 2: Evidence Folders -->
+            <section id="evidence-view" class="view hidden">
+                <header class="view-header">
+                    <h1>KHO TÀI LIỆU SỐ</h1>
+                    <p>Các tài liệu đã được mã hóa cảnh sát. Yêu cầu nhập mã khóa mật để mở.</p>
+                </header>
+                
+                <div id="folders-grid" class="folders-grid">
+                    <!-- populated by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Password / Evidence -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Password Modal -->
+        <div id="password-modal" class="modal glass hidden">
+            <h3 id="modal-folder-name">Tên Folder</h3>
+            <p>Vui lòng nhập mật mã giải mã:</p>
+            <input type="password" id="folder-password" placeholder="Mật mã...">
+            <div id="password-error" class="error-msg hidden">⚠️ Mật mã không chính xác.</div>
+            <div class="modal-actions">
+                <button id="btn-cancel-pwd" class="btn-secondary">HỦY</button>
+                <button id="btn-submit-pwd" class="btn-primary">GIẢI MÃ</button>
+            </div>
+        </div>
+
+        <!-- Evidence Gallery Modal -->
+        <div id="evidence-modal" class="gallery-modal hidden">
+            <button id="btn-close-gallery" class="btn-close">✖</button>
+            <h3 id="gallery-folder-name" class="gallery-title">Tên Folder</h3>
+            <div class="slider-wrapper">
+                <button id="btn-prev-slide" class="slide-nav">◀</button>
+                <div id="gallery-container" class="gallery-container slider-mode">
+                    <!-- populated by JS -->
+                </div>
+                <button id="btn-next-slide" class="slide-nav">▶</button>
+            </div>
+            <div id="slide-indicator" class="slide-indicator"></div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
