@@ -24,14 +24,14 @@ const charactersDB = [
 const foldersDB = [
     {
         id: "folder_1",
-        name: "Hiện trường vụ án (11:42 PM)",
-        password: "TIME",
-        images: ["assets/evidence_1.png"]
+        name: "Digital Evidence",
+        password: "password",
+        images: ["assets/tin nhắn 1.png", "assets/tin nhắn 2.png", "assets/tin nhắn 3.png", "assets/tin nhắn 4.png", "assets/tin nhắn 5.png"]
     },
     {
         id: "folder_2",
-        name: "Báo cáo khám nghiệm tử thi",
-        password: "DEAD",
+        name: "Điện thoại của Linh",
+        password: "password",
         images: ["assets/evidence_2.png"]
     }
 ];
